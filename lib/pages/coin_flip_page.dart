@@ -31,11 +31,9 @@ class _CoinFlipPageState extends State<CoinFlipPage> with SingleTickerProviderSt
   void _tossCoin() {
     if (_isAnimating) return;
 
-    final newResult = ProbabilityLogic.flipCoin();
-    
-    // Calculate rotation: multiple full spins + offset if needed
+    final newResult = UtilityLogic.flipCoin();
     double start = _animation.value;
-    double extraSpins = 4 * math.pi; // 2 full circles
+    double extraSpins = 4 * math.pi;
     double target = start + extraSpins + (newResult == _isHeads ? 0 : math.pi);
 
     setState(() {
@@ -56,7 +54,7 @@ class _CoinFlipPageState extends State<CoinFlipPage> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("C-oin Toss")),
+      appBar: AppBar(title: const Text("Coin Toss")),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -74,8 +72,12 @@ class _CoinFlipPageState extends State<CoinFlipPage> with SingleTickerProviderSt
                     ..rotateY(_animation.value),
                   alignment: Alignment.center,
                   child: isBackVisible
-                      ? _buildCoinSide("TAILS", Colors.orange.shade800)
-                      : _buildCoinSide("HEADS", Colors.amber),
+                     ? Transform(
+                        alignment: Alignment.center,
+                        transform: Matrix4.rotationY(math.pi), 
+                        child: _buildCoinSide("TAILS", Colors.orange.shade800),
+                      )
+                     : _buildCoinSide("HEADS", Colors.amber),
                 );
               },
             ),
