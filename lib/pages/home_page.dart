@@ -57,15 +57,15 @@ class _HomePageState extends State<HomePage> {
       name: 'GPA Calculator',
       category: 'Everyday Utility',
       icon: Icons.school,
-      page: const GPAPage(), // This completes the "Big Five"
+      page: const GPAPage(),
     ),
     Calculator(
-  id: 'coin_toss', 
-  name: 'C-oin Toss', 
-  category: 'Everyday Utility', 
-  icon: Icons.toll, 
-  page: const CoinFlipPage()
-),
+      id: 'coin_toss',
+      name: 'Coin Toss',
+      category: 'Everyday Utility',
+      icon: Icons.toll,
+      page: const CoinFlipPage(),
+    ),
   ];
 
   @override

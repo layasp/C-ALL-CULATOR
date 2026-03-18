@@ -1,3 +1,5 @@
+import 'dart:math';
+
 class UtilityLogic {
   static double calculateGPA(List<double> grades, List<double> credits) {
     if (grades.isEmpty || credits.isEmpty || grades.length != credits.length) {
