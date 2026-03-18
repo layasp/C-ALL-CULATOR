@@ -14,4 +14,7 @@ class UtilityLogic {
 
     return totalCredits == 0 ? 0.0 : totalPoints / totalCredits;
   }
+  static bool flipCoin() {
+    return Random().nextBool();
+  }
 }

@@ -6,6 +6,7 @@ import '../pages/roman_num_page.dart';
 import '../pages/bmi_page.dart';
 import '../pages/password_gen_page.dart';
 import '../pages/gpa_page.dart';
+import '../pages/coin_flip_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -58,6 +59,13 @@ class _HomePageState extends State<HomePage> {
       icon: Icons.school,
       page: const GPAPage(), // This completes the "Big Five"
     ),
+    Calculator(
+  id: 'coin_toss', 
+  name: 'C-oin Toss', 
+  category: 'Everyday Utility', 
+  icon: Icons.toll, 
+  page: const CoinFlipPage()
+),
   ];
 
   @override
