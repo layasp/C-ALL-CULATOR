@@ -8,6 +8,7 @@ import '../pages/password_gen_page.dart';
 import '../pages/gpa_page.dart';
 import '../pages/coin_flip_page.dart';
 import '../pages/brasize_page.dart';
+import '../pages/love_calculator_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -37,7 +38,7 @@ class _HomePageState extends State<HomePage> {
       name: 'Roman Numeral',
       category: 'Measurements',
       icon: Icons.account_balance,
-      page: const RomanPage(), // Pointing to the new screen
+      page: const RomanPage(),
     ),
     Calculator(
       id: 'pass_gen',
@@ -68,11 +69,18 @@ class _HomePageState extends State<HomePage> {
       page: const CoinFlipPage(),
     ),
     Calculator(
-      id: 'bra_calc', 
-      name: 'Bra Size Calculator', 
-      category: 'Everyday Utility', 
-      icon: Icons.straighten, 
-      page: const BraSizePage()
+      id: 'bra_calc',
+      name: 'Bra Size Calculator',
+      category: 'Everyday Utility',
+      icon: Icons.straighten,
+      page: const BraSizePage(),
+    ),
+    Calculator(
+      id: 'love_calc',
+      name: 'Love Calculator',
+      category: 'Games',
+      icon: Icons.favorite,
+      page: const LoveCalculatorPage(),
     ),
   ];
 
