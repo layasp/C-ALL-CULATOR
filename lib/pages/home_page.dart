@@ -7,6 +7,7 @@ import '../pages/bmi_page.dart';
 import '../pages/password_gen_page.dart';
 import '../pages/gpa_page.dart';
 import '../pages/coin_flip_page.dart';
+import '../pages/brasize_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -65,6 +66,13 @@ class _HomePageState extends State<HomePage> {
       category: 'Everyday Utility',
       icon: Icons.toll,
       page: const CoinFlipPage(),
+    ),
+    Calculator(
+      id: 'bra_calc', 
+      name: 'Bra Size Calculator', 
+      category: 'Everyday Utility', 
+      icon: Icons.straighten, 
+      page: const BraSizePage()
     ),
   ];
 

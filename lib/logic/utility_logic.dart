@@ -19,4 +19,31 @@ class UtilityLogic {
   static bool flipCoin() {
     return Random().nextBool();
   }
+  static Map<String, String> calculateBraSize(double underbust, double bust) {
+    // 1. Calculate Band Size (Standard US/UK method)
+    // If even, add 4. If odd, add 5.
+    int bandSize = (underbust % 2 == 0) 
+        ? (underbust + 4).toInt() 
+        : (underbust + 5).toInt();
+
+    // 2. Calculate Cup Size
+    double difference = bust - bandSize;
+    
+    String cupSize;
+    if (difference < 1) {
+      cupSize = "AA";
+    } else {
+      // Map difference to standard cup sizes
+      List<String> cups = ["A", "B", "C", "D", "DD", "DDD", "G", "H", "I", "J"];
+      int index = (difference.floor() - 1);
+      cupSize = (index >= 0 && index < cups.length) ? cups[index] : "Unknown";
+    }
+
+    return {
+      "band": bandSize.toString(),
+      "cup": cupSize,
+      "fullSize": "$bandSize$cupSize",
+    };
+  }
+
 }
