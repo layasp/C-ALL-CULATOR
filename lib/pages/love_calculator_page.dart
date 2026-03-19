@@ -36,7 +36,6 @@ class _LoveCalculatorPageState extends State<LoveCalculatorPage> {
               decoration: const InputDecoration(labelText: "Your Name", border: OutlineInputBorder()),
             ),
             const SizedBox(height: 15),
-            const Text("❤️", style: TextStyle(fontSize: 24)),
             const SizedBox(height: 15),
             TextField(
               controller: _name2,

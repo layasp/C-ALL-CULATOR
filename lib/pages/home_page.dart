@@ -9,6 +9,9 @@ import '../pages/gpa_page.dart';
 import '../pages/coin_flip_page.dart';
 import '../pages/brasize_page.dart';
 import '../pages/love_calculator_page.dart';
+import '../pages/flames_page.dart';
+import '../pages/dice_page.dart';
+import '../pages/morse_code_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -64,7 +67,7 @@ class _HomePageState extends State<HomePage> {
     Calculator(
       id: 'coin_toss',
       name: 'Coin Toss',
-      category: 'Everyday Utility',
+      category: 'Games',
       icon: Icons.toll,
       page: const CoinFlipPage(),
     ),
@@ -81,6 +84,27 @@ class _HomePageState extends State<HomePage> {
       category: 'Games',
       icon: Icons.favorite,
       page: const LoveCalculatorPage(),
+    ),
+    Calculator(
+      id: 'flames_calc',
+      name: 'FLAMES',
+      category: 'Games',
+      icon: Icons.local_fire_department,
+      page: const FlamesPage(),
+    ),
+    Calculator(
+      id: 'dice_roll',
+      name: 'Dice Roll',
+      category: 'Games',
+      icon: Icons.casino,
+      page: const DiceRollPage(),
+    ),
+    Calculator(
+      id: 'morse_calc',
+      name: 'Morse Code',
+      category: 'Everyday Utility',
+      icon: Icons.code,
+      page: const MorseCodePage(),
     ),
   ];
 
@@ -227,6 +251,14 @@ class _HomePageState extends State<HomePage> {
             }, childCount: categories.length),
           ),
         ],
+      ),
+      bottomNavigationBar: Container(
+        height: 50,
+        alignment: Alignment.center,
+        child: Text(
+          "Made with ❤️ by Laya",
+          style: const TextStyle(fontSize: 12, color: Colors.grey),
+        ),
       ),
     );
   }

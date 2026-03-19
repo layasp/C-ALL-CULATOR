@@ -16,19 +16,21 @@ class UtilityLogic {
 
     return totalCredits == 0 ? 0.0 : totalPoints / totalCredits;
   }
+
   static bool flipCoin() {
     return Random().nextBool();
   }
+
   static Map<String, String> calculateBraSize(double underbust, double bust) {
     // 1. Calculate Band Size (Standard US/UK method)
     // If even, add 4. If odd, add 5.
-    int bandSize = (underbust % 2 == 0) 
-        ? (underbust + 4).toInt() 
+    int bandSize = (underbust % 2 == 0)
+        ? (underbust + 4).toInt()
         : (underbust + 5).toInt();
 
     // 2. Calculate Cup Size
     double difference = bust - bandSize;
-    
+
     String cupSize;
     if (difference < 1) {
       cupSize = "AA";
@@ -46,4 +48,25 @@ class UtilityLogic {
     };
   }
 
+  static int rollDie({int sides = 6}) {
+    return Random().nextInt(sides) + 1;
+  }
+
+  static const Map<String, String> _morseMap = {
+    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
+    'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
+    'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
+    'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
+    'Y': '-.--', 'Z': '--..', '1': '.----', '2': '..---', '3': '...--',
+    '4': '....-', '5': '.....', '6': '-....', '7': '--...', '8': '---..',
+    '9': '----.', '0': '-----', ' ': '/', // Slash represents a word space
+  };
+
+  static String convertToMorse(String text) {
+    return text
+        .toUpperCase()
+        .split('')
+        .map((char) => _morseMap[char] ?? '')
+        .join(' ');
+  }
 }
