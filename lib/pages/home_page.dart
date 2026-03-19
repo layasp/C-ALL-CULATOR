@@ -12,6 +12,8 @@ import '../pages/love_calculator_page.dart';
 import '../pages/flames_page.dart';
 import '../pages/dice_page.dart';
 import '../pages/morse_code_page.dart';
+import '../pages/unit_converter_page.dart';
+import '../pages/currency_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -105,6 +107,20 @@ class _HomePageState extends State<HomePage> {
       category: 'Everyday Utility',
       icon: Icons.code,
       page: const MorseCodePage(),
+    ),
+    Calculator(
+      id: 'unit_conv',
+      name: 'Unit Converter',
+      category: 'Everyday Utility',
+      icon: Icons.sync_alt,
+      page: const UnitConverterPage(),
+    ),
+    Calculator(
+      id: 'currency_calc',
+      name: 'Currency Converter',
+      category: 'Everyday Utility',
+      icon: Icons.attach_money,
+      page: const CurrencyPage(),
     ),
   ];
 
