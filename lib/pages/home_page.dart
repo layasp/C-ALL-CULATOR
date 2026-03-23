@@ -14,6 +14,15 @@ import '../pages/dice_page.dart';
 import '../pages/morse_code_page.dart';
 import '../pages/unit_converter_page.dart';
 import '../pages/currency_page.dart';
+import '../pages/interest_page.dart';
+import '../pages/percentage_page.dart';
+import '../pages/healthyweight_page.dart';
+import '../pages/bodyfat_page.dart';
+import '../pages/pregnancy_page.dart';
+import '../pages/area_calculator_page.dart';
+// import '../pages/volume_calculator_page.dart';
+import '../pages/squarefeet_page.dart';
+import '../pages/babysize_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -48,7 +57,7 @@ class _HomePageState extends State<HomePage> {
     Calculator(
       id: 'pass_gen',
       name: 'Password Generator',
-      category: 'Security',
+      category: 'Everyday Utility',
       icon: Icons.password,
       page: const PasswordPage(),
     ),
@@ -65,6 +74,69 @@ class _HomePageState extends State<HomePage> {
       category: 'Everyday Utility',
       icon: Icons.school,
       page: const GPAPage(),
+    ),
+    Calculator(
+      id: 'interest_calc',
+      name: 'Interest Calculator',
+      category: 'Measurements',
+      icon: Icons.percent,
+      page: const InterestCalculatorPage(),
+    ),
+    Calculator(
+      id: 'percent_calc',
+      name: 'Percentage',
+      category: 'Measurements',
+      icon: Icons.percent,
+      page: const PercentagePage(),
+    ),
+    Calculator(
+      id: 'pregnancy_calc',
+      name: 'Pregnancy Calculator',
+      category: 'Health',
+      icon: Icons.pregnant_woman,
+      page: const PregnancyPage(),
+    ),
+    Calculator(
+      id: 'healthyweight_calc',
+      name: 'Healthy Weight Calculator',
+      category: 'Health',
+      icon: Icons.scale,
+      page: const HealthyWeightPage(),
+    ),
+    Calculator(
+      id: 'bodyfat_calc',
+      name: 'Body fat Calculator',
+      category: 'Health',
+      icon: Icons.fastfood,
+      page: const BodyFatPage(),
+    ),
+    Calculator(
+      id: 'babysize_calc',
+      name: 'Baby Size Calculator',
+      category: 'Health',
+      icon: Icons.bedroom_baby,
+      page: const BabySizePage(),
+    ),
+    Calculator(
+      id: 'area_calc',
+      name: 'Area Calculator',
+      category: 'Measurements',
+      icon: Icons.area_chart,
+      page: const AreaCalculatorPage(),
+    ),
+    // Calculator(
+    //   id: 'volume_calc',
+    //   name: 'Volume Calculator',
+    //   category: 'Measurements',
+    //   icon: Icons.blur_circular_outlined,
+    //   page: const VolumeCalculatorPage(),
+    // ),
+        Calculator(
+      id: 'squarefeet_calc',
+      name: 'Square Feet Calculator',
+      category: 'Measurements',
+      icon: Icons.square_foot,
+      page: const SquareFeetPage(),
     ),
     Calculator(
       id: 'coin_toss',
