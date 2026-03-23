@@ -1,4 +1,4 @@
-  import 'dart:convert';
+import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ConversionLogic {
@@ -24,7 +24,7 @@ class ConversionLogic {
     if (category == 'Temperature') return _convertTemp(value, from, to);
 
     final factors = category == 'Length' ? lengthFactors : weightFactors;
-    
+
     // Convert to Base (Value / FactorFrom = Base)
     double baseValue = value / factors[from]!;
     // Convert to Target (Base * FactorTo = Result)
@@ -35,9 +35,12 @@ class ConversionLogic {
     if (from == to) return val;
     double celsius;
     // Convert to Celsius first
-    if (from == 'Fahrenheit') celsius = (val - 32) * 5 / 9;
-    else if (from == 'Kelvin') celsius = val - 273.15;
-    else celsius = val;
+    if (from == 'Fahrenheit')
+      celsius = (val - 32) * 5 / 9;
+    else if (from == 'Kelvin')
+      celsius = val - 273.15;
+    else
+      celsius = val;
 
     // Convert Celsius to Target
     if (to == 'Fahrenheit') return (celsius * 9 / 5) + 32;
@@ -45,32 +48,41 @@ class ConversionLogic {
     return celsius;
   }
 
+  static Map<String, String>? _cachedCurrencies;
+
+  // 1. Fetch only ONCE per app session
   static Future<Map<String, String>> getAllCurrencies() async {
+    if (_cachedCurrencies != null) return _cachedCurrencies!;
+
     try {
-      final url = Uri.parse('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json');
+      final url = Uri.parse('https://api.frankfurter.dev/v1/currencies');
       final response = await http.get(url);
       if (response.statusCode == 200) {
-        // Returns a Map like {"usd": "United States Dollar", "inr": "Indian Rupee", ...}
-        return Map<String, String>.from(json.decode(response.body));
+        _cachedCurrencies = Map<String, String>.from(
+          json.decode(response.body),
+        );
+        return _cachedCurrencies!;
       }
     } catch (e) {
-      print("Error fetching currency list: $e");
+      print("Error: $e");
     }
-    return {"usd": "US Dollar", "eur": "Euro"}; // Fallback
+    return {"USD": "US Dollar", "INR": "Indian Rupee"};
   }
 
-  // 2. Fetch the specific rate between two currencies
   static Future<double> getRate(String from, String to) async {
+    if (from == to) return 1.0;
     try {
-      // API format: .../currencies/{from}.json
-      final url = Uri.parse('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${from.toLowerCase()}.json');
+      // Direct API call (no CDN) for today's data
+      final url = Uri.parse(
+        'https://api.frankfurter.dev/v1/latest?base=$from&symbols=$to',
+      );
       final response = await http.get(url);
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        return data[from.toLowerCase()][to.toLowerCase()].toDouble();
+        return (data['rates'][to] as num).toDouble();
       }
     } catch (e) {
-      print("Error fetching rate: $e");
+      print("Rate Error: $e");
     }
     return 0.0;
   }
