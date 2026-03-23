@@ -76,7 +76,7 @@ class _HomePageState extends State<HomePage> {
     Calculator(
       id: 'bra_calc',
       name: 'Bra Size Calculator',
-      category: 'Everyday Utility',
+      category: 'Measurements',
       icon: Icons.straighten,
       page: const BraSizePage(),
     ),
@@ -111,7 +111,7 @@ class _HomePageState extends State<HomePage> {
     Calculator(
       id: 'unit_conv',
       name: 'Unit Converter',
-      category: 'Everyday Utility',
+      category: 'Measurements',
       icon: Icons.sync_alt,
       page: const UnitConverterPage(),
     ),

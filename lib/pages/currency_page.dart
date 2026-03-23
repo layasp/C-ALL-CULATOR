@@ -139,11 +139,6 @@ class _CurrencyPageState extends State<CurrencyPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 40),
-                  const Text(
-                    "Made with ❤️ by Srilaya",
-                    style: TextStyle(color: Colors.grey, fontSize: 12),
-                  ),
                 ],
               ),
             ),
