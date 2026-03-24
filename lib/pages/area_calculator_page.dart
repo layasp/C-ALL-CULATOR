@@ -58,7 +58,7 @@ class _AreaCalculatorPageState extends State<AreaCalculatorPage> {
     List<String> labels = _shapeInputs[_selectedShape]!;
 
     return Scaffold(
-      appBar: AppBar(title: const Text("C-shape-culator")),
+      appBar: AppBar(title: const Text("Area Calculator")),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(

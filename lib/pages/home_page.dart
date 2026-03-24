@@ -20,9 +20,14 @@ import '../pages/healthyweight_page.dart';
 import '../pages/bodyfat_page.dart';
 import '../pages/pregnancy_page.dart';
 import '../pages/area_calculator_page.dart';
-// import '../pages/volume_calculator_page.dart';
+import '../pages/volume_calculator_page.dart';
 import '../pages/squarefeet_page.dart';
 import '../pages/babysize_page.dart';
+import '../pages/random_number_page.dart';
+import '../pages/stairs_page.dart';
+import '../pages/tile_page.dart';
+import '../pages/tip_calculator_page.dart';
+import '../pages/bill_split_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -124,13 +129,13 @@ class _HomePageState extends State<HomePage> {
       icon: Icons.area_chart,
       page: const AreaCalculatorPage(),
     ),
-    // Calculator(
-    //   id: 'volume_calc',
-    //   name: 'Volume Calculator',
-    //   category: 'Measurements',
-    //   icon: Icons.blur_circular_outlined,
-    //   page: const VolumeCalculatorPage(),
-    // ),
+    Calculator(
+      id: 'volume_calc',
+      name: 'Volume Calculator',
+      category: 'Measurements',
+      icon: Icons.blur_circular_outlined,
+      page: const VolumeCalculatorPage(),
+    ),
         Calculator(
       id: 'squarefeet_calc',
       name: 'Square Feet Calculator',
@@ -193,6 +198,41 @@ class _HomePageState extends State<HomePage> {
       category: 'Everyday Utility',
       icon: Icons.attach_money,
       page: const CurrencyPage(),
+    ),
+    Calculator(
+      id: 'random_number',
+      name: 'Random Number',
+      category: 'Everyday Utility',
+      icon: Icons.shuffle,
+      page: const RandomGeneratorPage(),
+    ),
+    Calculator(
+      id: 'staircase_calc',
+      name: 'Staircase Calculator',
+      category: 'Measurements',
+      icon: Icons.stairs,
+      page: const StairCalculatorPage(),
+    ),
+    Calculator(
+      id: 'tile_calc',
+      name: 'Tile Calculator',
+      category: 'Measurements',
+      icon: Icons.square,
+      page: const TileCalculatorPage(),
+    ),
+    Calculator(
+      id: 'tip_calc',
+      name: 'Tip Calculator',
+      category: 'Everyday Utility',
+      icon: Icons.local_pizza,
+      page: const TipCalculatorPage(),
+    ),
+    Calculator(
+      id: 'bill_splitter',
+      name: 'Bill Splitter',
+      category: 'Everyday Utility',
+      icon: Icons.attach_money,
+      page: const BillSplitterPage(),
     ),
   ];
 

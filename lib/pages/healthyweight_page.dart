@@ -29,7 +29,7 @@ class _HealthyWeightPageState extends State<HealthyWeightPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("C-scale-culator")),
+      appBar: AppBar(title: const Text("Healthy Weight Calculator")),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
