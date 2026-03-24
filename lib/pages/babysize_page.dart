@@ -24,7 +24,7 @@ class _BabySizePageState extends State<BabySizePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("C-omparison-culator")),
+      appBar: AppBar(title: const Text("Baby Size Calculator")),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),

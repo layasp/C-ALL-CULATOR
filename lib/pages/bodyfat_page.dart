@@ -38,7 +38,7 @@ class _BodyFatPageState extends State<BodyFatPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("C-orp-culator")),
+      appBar: AppBar(title: const Text("Body Fat Calculator")),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(

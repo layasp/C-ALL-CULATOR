@@ -12,7 +12,7 @@ class MultiCalcApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'cALLculator',
+      title: 'c-ALL-culator',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,

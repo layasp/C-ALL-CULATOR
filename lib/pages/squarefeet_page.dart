@@ -1,6 +1,71 @@
 import 'package:flutter/material.dart';
-import '../logic/geometry_logic.dart';
 
+// --- DATA MODEL ---
+class RoomArea {
+  final String name;
+  final TextEditingController lengthController;
+  final TextEditingController widthController;
+  final VoidCallback onUpdate;
+
+  // Helper getters to parse the text values into numbers
+  double get length => double.tryParse(lengthController.text) ?? 0.0;
+  double get width => double.tryParse(widthController.text) ?? 0.0;
+  double get area => length * width;
+
+  RoomArea({required this.name, required this.onUpdate})
+      : lengthController = TextEditingController(),
+        widthController = TextEditingController() {
+    // Every time the text changes, tell the "Manager" to refresh the total
+    lengthController.addListener(onUpdate);
+    widthController.addListener(onUpdate);
+  }
+
+  void dispose() {
+    lengthController.dispose();
+    widthController.dispose();
+  }
+}
+
+// --- LOGIC MANAGER (State Management) ---
+class RoomManager extends ChangeNotifier {
+  final List<RoomArea> _rooms = [];
+  int _nextRoomId = 1; // Persistent counter for unique names
+
+  List<RoomArea> get rooms => _rooms;
+
+  RoomManager() {
+    addRoom(); // Start with one room
+  }
+
+  void addRoom() {
+    _rooms.add(RoomArea(
+      name: "Room $_nextRoomId",
+      onUpdate: notifyListeners, // Refresh UI when typing
+    ));
+    _nextRoomId++; // Always increment, never look back
+    notifyListeners();
+  }
+
+  void removeRoom(int index) {
+    _rooms[index].dispose();
+    _rooms.removeAt(index);
+    notifyListeners();
+  }
+
+  double get totalSqFt {
+    return _rooms.fold(0, (sum, room) => sum + room.area);
+  }
+
+  @override
+  void dispose() {
+    for (var room in _rooms) {
+      room.dispose();
+    }
+    super.dispose();
+  }
+}
+
+// --- UI PAGE ---
 class SquareFeetPage extends StatefulWidget {
   const SquareFeetPage({super.key});
 
@@ -9,109 +74,103 @@ class SquareFeetPage extends StatefulWidget {
 }
 
 class _SquareFeetPageState extends State<SquareFeetPage> {
-  final List<RoomArea> _rooms = [RoomArea(name: "Room 1")];
-  double _totalSqFt = 0.0;
+  late final RoomManager _manager;
 
-  void _calculateTotal() {
-    double total = 0;
-    for (var room in _rooms) {
-      total += GeometryLogic.calculateSquareFeet(room.length, room.width);
-    }
-    setState(() => _totalSqFt = total);
+  @override
+  void initState() {
+    super.initState();
+    _manager = RoomManager();
+    // Rebuild this widget whenever the manager says something changed
+    _manager.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _manager.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("C-pace-culator")),
+      backgroundColor: Colors.grey[100],
+      appBar: AppBar(
+        title: const Text("Square Feet Calculator"),
+        backgroundColor: Colors.teal,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
       body: Column(
         children: [
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: _rooms.length,
-              itemBuilder: (context, index) => _buildRoomCard(index),
+              itemCount: _manager.rooms.length,
+              // ValueKey ensures the text stays with the right room after deletion
+              itemBuilder: (context, index) => _buildRoomCard(_manager.rooms[index], index),
             ),
           ),
-          _buildTotalFooter(),
+          _buildTotalFooter(_manager.totalSqFt),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          setState(
-            () => _rooms.add(RoomArea(name: "Room ${_rooms.length + 1}")),
-          );
-        },
+        onPressed: _manager.addRoom,
         label: const Text("Add Room"),
         icon: const Icon(Icons.add),
         backgroundColor: Colors.teal,
-        extendedPadding: const EdgeInsets.all(16),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 
-  Widget _buildRoomCard(int index) {
+  Widget _buildRoomCard(RoomArea room, int index) {
     return Card(
+      key: ValueKey(room), // CRITICAL: Link widget to the specific room object
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  _rooms[index].name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.teal,
-                  ),
+                  room.name,
+                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.teal),
                 ),
-                if (_rooms.length > 1)
+                if (_manager.rooms.length > 1)
                   IconButton(
-                    icon: const Icon(
-                      Icons.delete_outline,
-                      color: Colors.redAccent,
-                    ),
-                    onPressed: () {
-                      setState(() => _rooms.removeAt(index));
-                      _calculateTotal();
-                    },
+                    icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                    onPressed: () => _manager.removeRoom(index),
                   ),
               ],
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
                   child: TextField(
-                    keyboardType: TextInputType.number,
+                    controller: room.lengthController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: const InputDecoration(
                       labelText: "Length (ft)",
                       border: OutlineInputBorder(),
+                      isDense: true,
                     ),
-                    onChanged: (val) {
-                      _rooms[index].length = double.tryParse(val) ?? 0;
-                      _calculateTotal();
-                    },
                   ),
                 ),
-                const SizedBox(width: 15),
+                const SizedBox(width: 12),
                 Expanded(
                   child: TextField(
-                    keyboardType: TextInputType.number,
+                    controller: room.widthController,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: const InputDecoration(
                       labelText: "Width (ft)",
                       border: OutlineInputBorder(),
+                      isDense: true,
                     ),
-                    onChanged: (val) {
-                      _rooms[index].width = double.tryParse(val) ?? 0;
-                      _calculateTotal();
-                    },
                   ),
                 ),
               ],
@@ -122,55 +181,33 @@ class _SquareFeetPageState extends State<SquareFeetPage> {
     );
   }
 
-  Widget _buildTotalFooter() {
+  Widget _buildTotalFooter(double total) {
     return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+      decoration: const BoxDecoration(
         color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 10,
-            offset: const Offset(0, -2),
+        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text("Total Area:", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "${total.toStringAsFixed(2)} sq ft",
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.teal),
+              ),
+              Text(
+                "(${(total / 10.764).toStringAsFixed(2)} m²)",
+                style: const TextStyle(color: Colors.grey),
+              ),
+            ],
           ),
         ],
       ),
-      child: SafeArea(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text(
-              "Total Project Area:",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  "${_totalSqFt.toStringAsFixed(2)} sq ft",
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.teal,
-                  ),
-                ),
-                Text(
-                  "(${(_totalSqFt / 10.764).toStringAsFixed(2)} sq meters)",
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
-}
-
-class RoomArea {
-  String name;
-  double length;
-  double width;
-  RoomArea({required this.name, this.length = 0, this.width = 0});
 }
